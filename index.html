@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Macroeconomics Learning Hub</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0f1117;
+    --bg2: #161b27;
+    --surface: #1e2535;
+    --surface2: #242c3d;
+    --border: #2e3a52;
+    --border2: #3d4f6e;
+    --text: #e8edf5;
+    --text2: #94a3b8;
+    --text3: #5d6e89;
+    --accent: #3b82f6;
+    --accent-dim: #1d3461;
+    --green: #10b981;
+    --green-dim: #0c3026;
+    --red: #ef4444;
+    --red-dim: #3b1111;
+    --amber: #f59e0b;
+    --amber-dim: #3b2700;
+    --purple: #8b5cf6;
+    --purple-dim: #2a1c4d;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', system-ui, sans-serif;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0f1117 0%, #161b27 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 2rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .header-badge {
+    background: var(--accent-dim);
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--accent);
+    white-space: nowrap;
+    margin-top: 6px;
+  }
+  header h1 {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -.02em;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  header p {
+    font-size: 13px;
+    color: var(--text2);
+    margin-top: 4px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .nav-btn {
+    padding: 5px 13px;
+    border: 1px solid var(--border2);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--text2);
+    cursor: pointer;
+    font-size: 12px;
+    font-family: var(--sans);
+    font-weight: 500;
+    transition: all .15s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { border-color: var(--accent); color: var(--text); }
+  .nav-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .nav-btn .new-badge { font-size: 9px; vertical-align: super; margin-left: 2px; opacity: .8; }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .section { display: none; animation: fadeIn .2s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+    margin-bottom: 1rem;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 5px;
+    letter-spacing: -.01em;
+  }
+  .card-sub {
+    font-size: 13px;
+    color: var(--text2);
+    margin-bottom: 1rem;
+    line-height: 1.55;
+  }
+  .formula {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    letter-spacing: .01em;
+  }
+
+  /* ── GRIDS ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1rem; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 1rem; }
+  @media (max-width: 600px) {
+    .grid2, .grid3 { grid-template-columns: 1fr 1fr; }
+    .grid3 { grid-template-columns: 1fr; }
+  }
+
+  /* ── STAT BOXES ── */
+  .stat {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .stat-label { font-size: 11px; color: var(--text3); margin-bottom: 4px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; }
+  .stat-val { font-size: 20px; font-weight: 600; color: var(--text); letter-spacing: -.01em; }
+  .stat-val.green { color: var(--green); }
+  .stat-val.red { color: var(--red); }
+  .stat-val.amber { color: var(--amber); }
+  .stat-val.blue { color: var(--accent); }
+  .stat-val.sm { font-size: 14px; }
+
+  /* ── SLIDERS ── */
+  .slider-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .slider-label { font-size: 12px; color: var(--text2); width: 148px; flex-shrink: 0; font-weight: 500; }
+  .slider-val { font-size: 12px; font-weight: 600; color: var(--text); width: 72px; text-align: right; font-family: var(--mono); }
+  input[type=range] {
+    flex: 1;
+    -webkit-appearance: none;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--border2);
+    outline: none;
+    cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    transition: transform .1s;
+  }
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+  /* ── PILLS ── */
+  .pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .02em;
+  }
+  .pill-blue { background: var(--accent-dim); color: var(--accent); }
+  .pill-green { background: var(--green-dim); color: var(--green); }
+  .pill-red { background: var(--red-dim); color: var(--red); }
+  .pill-amber { background: var(--amber-dim); color: var(--amber); }
+  .pill-purple { background: var(--purple-dim); color: var(--purple); }
+
+  /* ── COMPARE GRID ── */
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1rem; }
+  @media (max-width: 520px) { .compare-grid { grid-template-columns: 1fr; } }
+  .compare-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+  }
+  .compare-card h4 { font-size: 12px; font-weight: 600; margin-bottom: 8px; color: var(--text); }
+  .compare-card ul { list-style: none; }
+  .compare-card li {
+    font-size: 12px;
+    color: var(--text2);
+    padding: 4px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .compare-card li::before { content: '–'; color: var(--text3); flex-shrink: 0; }
+  .compare-card li:last-child { border-bottom: none; }
+
+  /* ── ACCENT STAT (left border) ── */
+  .accent-stat {
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    border-left: 3px solid;
+    margin-bottom: 8px;
+    padding: 11px 13px;
+  }
+  .accent-stat h6 { font-size: 12px; font-weight: 600; margin-bottom: 3px; color: var(--text); }
+  .accent-stat p { font-size: 12px; color: var(--text2); line-height: 1.5; }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 22px; }
+  .timeline::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 1px; background: var(--border2); }
+  .tl-item { position: relative; margin-bottom: 14px; padding-left: 14px; }
+  .tl-item::before { content: ''; position: absolute; left: -15px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+  .tl-item h5 { font-size: 13px; font-weight: 600; color: var(--text); }
+  .tl-item p { font-size: 12px; color: var(--text2); margin-top: 2px; }
+
+  /* ── BAR ROWS ── */
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; font-size: 12px; color: var(--text2); }
+  .bar-bg { flex: 1; height: 14px; background: var(--bg2); border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
+  .bar-fill { height: 100%; border-radius: 3px; }
+
+  /* ── OUTCOME ROW ── */
+  .outcome-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .outcome-row:last-child { border-bottom: none; }
+  .outcome-label { font-size: 12px; color: var(--text2); font-weight: 500; flex-shrink: 0; }
+  .outcome-val { font-size: 12px; color: var(--text3); text-align: right; line-height: 1.4; }
+
+  /* ── ASK BUTTONS ── */
+  .ask-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .ask-btn {
+    border: 1px solid var(--border2);
+    background: var(--bg2);
+    color: var(--text2);
+    border-radius: 20px;
+    padding: 5px 13px;
+    font-size: 12px;
+    font-family: var(--sans);
+    cursor: pointer;
+    font-weight: 500;
+    transition: all .15s;
+  }
+  .ask-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+
+  /* ── M LAYERS ── */
+  .m-layer { border-radius: var(--radius-sm); padding: 14px 16px; margin-bottom: 8px; border: 1px solid; position: relative; }
+  .m-layer.m1 { background: var(--accent-dim); border-color: var(--accent); }
+  .m-layer.m2 { background: var(--green-dim); border-color: var(--green); }
+  .m-layer.m3 { background: var(--purple-dim); border-color: var(--purple); }
+  .m-layer-badge { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 3px; }
+  .m-layer.m1 .m-layer-badge { color: var(--accent); }
+  .m-layer.m2 .m-layer-badge { color: var(--green); }
+  .m-layer.m3 .m-layer-badge { color: var(--purple); }
+  .m-layer-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .m-layer-desc { font-size: 12px; color: var(--text2); margin-bottom: 10px; }
+  .m-layer-size { position: absolute; right: 16px; top: 14px; font-size: 16px; font-weight: 700; }
+  .m-layer.m1 .m-layer-size { color: var(--accent); }
+  .m-layer.m2 .m-layer-size { color: var(--green); }
+  .m-layer.m3 .m-layer-size { color: var(--purple); }
+  .m-item { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .m-item:last-child { border-bottom: none; }
+  .m-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+  .m-item h6 { font-size: 12px; font-weight: 600; color: var(--text); }
+  .m-item p { font-size: 11px; color: var(--text2); margin-top: 1px; }
+
+  /* ── TOOL ROWS ── */
+  .tool-row { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid var(--border); }
+  .tool-row:last-child { border-bottom: none; }
+  .tool-icon { font-size: 16px; width: 24px; flex-shrink: 0; margin-top: 1px; }
+  .tool-row h6 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .tool-row p { font-size: 12px; color: var(--text2); line-height: 1.5; }
+
+  /* ── BoP ── */
+  .bop-section { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 6px; }
+  .bop-section h5 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+  .bop-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; font-size: 12px; color: var(--text2); padding: 5px 0; border-bottom: 1px solid var(--border); }
+  .bop-item:last-child { border-bottom: none; }
+  .bop-item span:last-child { color: var(--text3); text-align: right; font-size: 11px; }
+
+  /* ── ASSET ROWS ── */
+  .asset-row { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 5px; }
+  .asset-icon { font-size: 18px; width: 26px; }
+  .asset-name { font-size: 12px; font-weight: 600; color: var(--text); width: 110px; }
+  .asset-bar-wrap { flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .asset-bar { height: 100%; border-radius: 4px; transition: width .4s, background .3s; }
+  .asset-effect { font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 20px; width: 85px; text-align: center; white-space: nowrap; }
+
+  /* ── PPP ROWS ── */
+  .ppp-row { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 5px; }
+  .ppp-flag { font-size: 18px; width: 26px; }
+  .ppp-country { font-size: 12px; font-weight: 600; color: var(--text); width: 100px; }
+  .ppp-bar-wrap { flex: 1; height: 10px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .ppp-bar { height: 100%; border-radius: 4px; }
+  .ppp-val { font-size: 12px; font-family: var(--mono); color: var(--text2); width: 48px; text-align: right; }
+  .ppp-tag { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 20px; width: 100px; text-align: center; white-space: nowrap; }
+
+  /* ── CANVAS ── */
+  canvas { width: 100%; height: 240px; display: block; border-radius: var(--radius-sm); }
+
+  /* ── SECTION DIVIDER ── */
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text3); margin-bottom: 8px; margin-top: 2px; }
+
+  /* ── TABLE ── */
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  thead tr { color: var(--text3); }
+  th { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+  th:not(:first-child) { text-align: center; }
+  td { padding: 7px 10px; color: var(--text2); border-bottom: 1px solid var(--border); }
+  td:not(:first-child) { text-align: center; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) { background: var(--bg2); }
+
+  /* ── AD-AS LEGEND ── */
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 11px; color: var(--text2); margin: 10px 0; }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-line { width: 22px; height: 3px; border-radius: 2px; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text3);
+    font-size: 11px;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+          <span class="header-badge">Interactive</span>
+        </div>
+        <h1>Macroeconomics Learning Hub</h1>
+        <p>From GDP to Global Linkages — explore every concept with live simulators.</p>
+      </div>
+    </div>
+    <nav>
+      <button class="nav-btn active" onclick="show('gdp')">GDP</button>
+      <button class="nav-btn" onclick="show('inflation')">Inflation & CPI</button>
+      <button class="nav-btn" onclick="show('ppi')">PPI</button>
+      <button class="nav-btn" onclick="show('unemployment')">Unemployment</button>
+      <button class="nav-btn" onclick="show('interest')">Interest Rates</button>
+      <button class="nav-btn" onclick="show('money')">M1 M2 M3</button>
+      <button class="nav-btn" onclick="show('adas')">AD-AS <span class="new-badge">✦</span></button>
+      <button class="nav-btn" onclick="show('monetary')">Monetary Policy <span class="new-badge">✦</span></button>
+      <button class="nav-btn" onclick="show('fiscal')">Fiscal Policy <span class="new-badge">✦</span></button>
+      <button class="nav-btn" onclick="show('open')">Open Economy <span class="new-badge">✦</span></button>
+      <button class="nav-btn" onclick="show('ppp')">PPP</button>
+      <button class="nav-btn" onclick="show('cycle')">Business Cycle</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ════════════ GDP ════════════ -->
+<div id="s-gdp" class="section active">
+  <div class="card">
+    <div class="card-title">Gross Domestic Product (GDP)</div>
+    <div class="card-sub">The total monetary value of all goods and services produced within a country's borders over a specific period — the single most important measure of economic size.</div>
+    <div class="formula">GDP = C + I + G + (X − M)</div>
+    <div class="grid2">
+      <div class="stat"><div class="stat-label">C — Consumption</div><div class="stat-val" id="c-val">68%</div></div>
+      <div class="stat"><div class="stat-label">I — Investment</div><div class="stat-val" id="i-val">18%</div></div>
+      <div class="stat"><div class="stat-label">G — Govt Spending</div><div class="stat-val" id="g-val">17%</div></div>
+      <div class="stat"><div class="stat-label">X−M — Net Exports</div><div class="stat-val red" id="xm-val">−3%</div></div>
+    </div>
+    <div class="slider-row"><span class="slider-label">Consumption (C)</span><input type="range" min="40" max="80" value="68" oninput="updateGDP('c',this.value)"><span class="slider-val" id="cv">68%</span></div>
+    <div class="slider-row"><span class="slider-label">Investment (I)</span><input type="range" min="5" max="35" value="18" oninput="updateGDP('i',this.value)"><span class="slider-val" id="iv">18%</span></div>
+    <div class="slider-row"><span class="slider-label">Govt Spending (G)</span><input type="range" min="5" max="40" value="17" oninput="updateGDP('g',this.value)"><span class="slider-val" id="gv">17%</span></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Nominal vs. Real GDP</div>
+    <div class="compare-grid">
+      <div class="compare-card"><h4>📊 Nominal GDP</h4><ul><li>Measured in current prices</li><li>Not adjusted for inflation</li><li>Can rise just due to price ↑</li><li>Used for debt-to-GDP ratios</li></ul></div>
+      <div class="compare-card"><h4>📈 Real GDP</h4><ul><li>Adjusted for inflation</li><li>Shows actual output growth</li><li>Better for cross-year comparison</li><li>Uses a base-year price level</li></ul></div>
+    </div>
+  </div>
+  <div class="ask-buttons">
+    <button class="ask-btn">What drives GDP growth? ↗</button>
+    <button class="ask-btn">GDP per capita explained ↗</button>
+    <button class="ask-btn">GDP vs GNP differences ↗</button>
+  </div>
+</div>
+
+<!-- ════════════ INFLATION & CPI ════════════ -->
+<div id="s-inflation" class="section">
+  <div class="card">
+    <div class="card-title">Inflation & Consumer Price Index (CPI)</div>
+    <div class="card-sub">CPI measures the average change in prices paid by consumers for a weighted basket of goods and services. The inflation rate is the percentage change in CPI over time.</div>
+    <div class="formula">Inflation Rate = ((CPI₂ − CPI₁) / CPI₁) × 100</div>
+    <div class="section-label">CPI basket weights (US, approx)</div>
+    <div class="bar-row"><span style="width:130px">Housing</span><div class="bar-bg"><div class="bar-fill" style="width:33%;background:#3b82f6"></div></div><span>33%</span></div>
+    <div class="bar-row"><span style="width:130px">Transportation</span><div class="bar-bg"><div class="bar-fill" style="width:16%;background:#10b981"></div></div><span>16%</span></div>
+    <div class="bar-row"><span style="width:130px">Food & Beverages</span><div class="bar-bg"><div class="bar-fill" style="width:15%;background:#f59e0b"></div></div><span>15%</span></div>
+    <div class="bar-row"><span style="width:130px">Medical Care</span><div class="bar-bg"><div class="bar-fill" style="width:9%;background:#ef4444"></div></div><span>9%</span></div>
+    <div class="bar-row"><span style="width:130px">Education</span><div class="bar-bg"><div class="bar-fill" style="width:7%;background:#8b5cf6"></div></div><span>7%</span></div>
+    <div class="bar-row"><span style="width:130px">Other</span><div class="bar-bg"><div class="bar-fill" style="width:20%;background:#5d6e89"></div></div><span>20%</span></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Types of Inflation</div>
+    <div class="accent-stat" style="background:var(--green-dim);border-color:var(--green)">
+      <h6><span class="pill pill-green">Demand-pull</span></h6>
+      <p>Too much money chasing too few goods. Strong economy, high employment. Often considered "good" inflation.</p>
+    </div>
+    <div class="accent-stat" style="background:var(--red-dim);border-color:var(--red)">
+      <h6><span class="pill pill-red">Cost-push</span></h6>
+      <p>Rising production costs (oil, wages) passed to consumers. Reduces output while raising prices simultaneously — a double threat.</p>
+    </div>
+    <div class="accent-stat" style="background:var(--amber-dim);border-color:var(--amber)">
+      <h6><span class="pill pill-amber">Built-in (Wage-Price Spiral)</span></h6>
+      <p>Workers expect inflation → demand higher wages → businesses raise prices → expectations rise again. Self-reinforcing loop.</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Simulate Inflation Rate</div>
+    <div class="slider-row"><span class="slider-label">CPI last year</span><input type="range" min="200" max="320" value="260" oninput="calcInflation()"><span class="slider-val" id="cpi1v">260</span></div>
+    <div class="slider-row"><span class="slider-label">CPI this year</span><input type="range" min="200" max="320" value="273" oninput="calcInflation()"><span class="slider-val" id="cpi2v">273</span></div>
+    <div class="grid2" style="margin-top:4px">
+      <div class="stat"><div class="stat-label">Inflation Rate</div><div class="stat-val" id="infl-rate">5.0%</div></div>
+      <div class="stat"><div class="stat-label">Fed Target</div><div class="stat-val green">2.0%</div></div>
+    </div>
+  </div>
+  <div class="ask-buttons">
+    <button class="ask-btn">Hyperinflation examples ↗</button>
+    <button class="ask-btn">What is deflation? ↗</button>
+    <button class="ask-btn">Core vs headline CPI ↗</button>
+  </div>
+</div>
+
+<!-- ════════════ PPI ════════════ -->
+<div id="s-ppi" class="section">
+  <div class="card">
+    <div class="card-title">Producer Price Index (PPI)</div>
+    <div class="card-sub">PPI measures price changes from the seller's perspective — what producers receive for their output. Because it captures price changes before they reach consumers, it's a leading indicator of CPI.</div>
+    <div class="formula">PPI Change = ((PPI₂ − PPI₁) / PPI₁) × 100</div>
+    <div class="compare-grid">
+      <div class="compare-card"><h4>PPI</h4><ul><li>Measures producer prices</li><li>Earlier in supply chain</li><li>Leading indicator for CPI</li><li>Covers ~10,000 products</li><li>Excludes retail margins</li></ul></div>
+      <div class="compare-card"><h4>CPI</h4><ul><li>Measures consumer prices</li><li>End of supply chain</li><li>Lags relative to PPI</li><li>Covers ~80,000 items</li><li>Includes retail margins</li></ul></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Supply Chain Price Flow</div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div class="stat" style="display:flex;align-items:center;gap:12px;"><span style="font-size:20px">⛏️</span><div><div style="font-size:13px;font-weight:600">Raw Materials</div><div style="font-size:12px;color:var(--text2)">Oil, wheat, metals — commodities markets</div></div></div>
+      <div style="text-align:center;color:var(--text3);font-size:18px;line-height:1">↓</div>
+      <div class="stat" style="display:flex;align-items:center;gap:12px;"><span style="font-size:20px">🏭</span><div><div style="font-size:13px;font-weight:600">Intermediate Goods — PPI tracks here</div><div style="font-size:12px;color:var(--text2)">Steel, flour, chips — before assembly</div></div></div>
+      <div style="text-align:center;color:var(--text3);font-size:18px;line-height:1">↓</div>
+      <div class="stat" style="display:flex;align-items:center;gap:12px;border-color:var(--accent)"><span style="font-size:20px">🛒</span><div><div style="font-size:13px;font-weight:600">Consumer — CPI tracks here</div><div style="font-size:12px;color:var(--text2)">Final retail price paid by households</div></div></div>
+    </div>
+    <p style="font-size:12px;color:var(--text3);margin-top:12px">Rising PPI often signals future CPI inflation with a <strong style="color:var(--text2)">2–6 month lag</strong>, as businesses eventually pass costs to consumers.</p>
+  </div>
+  <div class="ask-buttons">
+    <button class="ask-btn">Why does PPI lead CPI? ↗</button>
+    <button class="ask-btn">How investors use PPI data ↗</button>
+  </div>
+</div>
+
+<!-- ════════════ UNEMPLOYMENT ════════════ -->
+<div id="s-unemployment" class="section">
+  <div class="card">
+    <div class="card-title">Unemployment Rate</div>
+    <div class="card-sub">Percentage of the labor force that is jobless, actively seeking work, and currently available. Not all joblessness is the same — the type matters as much as the level.</div>
+    <div class="formula">Rate = (Unemployed / Labor Force) × 100</div>
+    <div class="compare-grid">
+      <div class="compare-card"><h4>Frictional</h4><ul><li>Between jobs voluntarily</li><li>Normal & healthy</li><li>Short-term by nature</li><li>Example: job-hopping</li></ul></div>
+      <div class="compare-card"><h4>Structural</h4><ul><li>Skills mismatch with market</li><li>Tech displaces workers</li><li>Long-term & serious</li><li>Example: factory automation</li></ul></div>
+      <div class="compare-card"><h4>Cyclical</h4><ul><li>Caused by recessions</li><li>Falls in expansions</li><li>Policy can address it</li><li>Example: 2008 crisis</li></ul></div>
+      <div class="compare-card"><h4>Seasonal</h4><ul><li>Predictable patterns</li><li>Holiday retail swings</li><li>Agriculture cycles</li><li>Adjusted in reporting</li></ul></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Okun's Law Simulator</div>
+    <div class="card-sub">A 1% rise in unemployment ≈ 2% drop in GDP. They move in opposite directions.</div>
+    <div class="slider-row"><span class="slider-label">Unemployment rate</span><input type="range" min="1" max="15" value="4" step="0.5" oninput="okun(this.value)"><span class="slider-val" id="uval">4.0%</span></div>
+    <div class="grid2" style="margin-top:4px">
+      <div class="stat"><div class="stat-label">GDP impact (vs 4%)</div><div class="stat-val" id="gdp-impact">0%</div></div>
+      <div class="stat"><div class="stat-label">Economy state</div><div class="stat-val sm" id="econ-state">Healthy</div></div>
+    </div>
+  </div>
+  <div class="ask-buttons">
+    <button class="ask-btn">Natural rate of unemployment (NAIRU) ↗</button>
+    <button class="ask-btn">Phillips Curve explained ↗</button>
+  </div>
+</div>
+
+<!-- ════════════ INTEREST RATES ════════════ -->
+<div id="s-interest" class="section">
+  <div class="card">
+    <div class="card-title">Interest Rates & Monetary Policy</div>
+    <div class="card-sub">Central banks set a benchmark rate — the price of overnight borrowing between banks — that cascades into every other rate in the economy.</div>
+    <div class="slider-row"><span class="slider-label">Fed Funds Rate</span><input type="range" min="0" max="10" value="5.25" step="0.25" oninput="updateRates(this.value)"><span class="slider-val" id="ffr-val">5.25%</span></div>
+    <div class="grid3" style="margin-top:4px">
+      <div class="stat"><div class="stat-label">Mortgage (30yr)</div><div class="stat-val" id="mortgage-val">7.30%</div></div>
+      <div class="stat"><div class="stat-label">Auto Loan</div><div class="stat-val" id="auto-val">8.10%</div></div>
+      <div class="stat"><div class="stat-label">Savings APY</div><div class="stat-val green" id="savings-val">5.00%</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">How Rate Changes Ripple Through the Economy</div>
+    <div class="timeline">
+      <div class="tl-item"><h5>Fed raises rates</h5><p>Central bank decision to combat inflation</p></div>
+      <div class="tl-item"><h5>Borrowing becomes costlier</h5><p>Mortgages, auto loans, credit cards all rise</p></div>
+      <div class="tl-item"><h5>Consumer spending falls</h5><p>Less money borrowed means less money spent</p></div>
+      <div class="tl-item"><h5>Business investment slows</h5><p>Expansion loans become more expensive</p></div>
+      <div class="tl-item"><h5>Demand drops → inflation cools</h5><p>Goal achieved — but takes 12–18 months to fully work</p></div>
+    </div>
+  </div>
+  <div class="ask-buttons">
+    <button class="ask-btn">What is QE and how does it differ from rate cuts? ↗</button>
+    <button class="ask-btn">Yield curve inversion explained ↗</button>
+  </div>
+</div>
+
+<!-- ════════════ MONEY SUPPLY ════════════ -->
+<div id="s-money" class="section">
+  <div class="card">
+    <div class="card-title">Money Supply: M1, M2 & M3</div>
+    <div class="card-sub">Central banks classify money in nested layers — from the most liquid (cash in hand) to the broadest (near-money assets held by institutions). Each tells a different story about economic activity.</div>
+    <div class="formula">M1 ⊂ M2 ⊂ M3 — each layer includes everything inside the one before it</div>
+    <div class="m-layer m1">
+      <div class="m-layer-badge">M1 — Narrowest</div>
+      <div class="m-layer-title">Most liquid money</div>
+      <div class="m-layer-size">~$18T</div>
+      <div class="m-layer-desc">Spendable immediately, no conversion needed.</div>
+      <div class="m-item"><div class="m-dot" style="background:#3b82f6"></div><div><h6>Physical currency in circulation</h6><p>Banknotes and coins held outside banks</p></div></div>
+      <div class="m-item"><div class="m-dot" style="background:#3b82f6"></div><div><h6>Demand deposits (checking accounts)</h6><p>Bank balances spendable by debit or check instantly</p></div></div>
+      <div class="m-item"><div class="m-dot" style="background:#3b82f6"></div><div><h6>Other liquid deposits</h6><p>NOW/ATS accounts — effectively checking</p></div></div>
+    </div>
+    <div class="m-layer m2">
+      <div class="m-layer-badge">M2 — Broader</div>
+      <div class="m-layer-title">M1 + near-money</div>
+      <div class="m-layer-size">~$21T</div>
+      <div class="m-layer-desc">All of M1, plus savings that can be converted to cash quickly.</div>
+      <div class="m-item"><div class="m-dot" style="background:#10b981"></div><div><h6>+ Savings accounts</h6><p>Interest-bearing, withdrawable with minor friction</p></div></div>
+      <div class="m-item"><div class="m-dot" style="background:#10b981"></div><div><h6>+ Money market accounts</h6><p>Higher-yield accounts with limited monthly transactions</p></div></div>
+      <div class="m-item"><div class="m-dot" style="background:#10b981"></div><div><h6>+ Small CDs (&lt;$100K)</h6><p>Time deposits — liquid after maturity, modest early penalty</p></div></div>
+    </div>
+    <div class="m-layer m3">
+      <div class="m-layer-badge">M3 — Broadest</div>
+      <div class="m-layer-title">M2 + large institutional money</div>
+      <div class="m-layer-size">~$21T+</div>
+      <div class="m-layer-desc">All of M2, plus large deposits & instruments used by institutions. The Fed stopped publishing M3 in 2006.</div>
+      <div class="m-item"><div class="m-dot" style="background:#8b5cf6"></div><div><h6>+ Large CDs (≥$100K)</h6><p>Issued to corporations and institutional investors</p></div></div>
+      <div class="m-item"><div class="m-dot" style="background:#8b5cf6"></div><div><h6>+ Institutional money market funds</h6><p>Not retail — used by companies and large funds</p></div></div>
+      <div class="m-item"><div class="m-dot" style="background:#8b5cf6"></div><div><h6>+ Repos & Eurodollars</h6><p>Interbank borrowing backed by securities; offshore USD deposits</p></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Money Supply Simulator</div>
+    <div class="slider-row"><span class="slider-label">Monetary base ($T)</span><input type="range" min="1" max="10" value="5.5" step="0.5" oninput="updateMoney()"><span class="slider-val" id="base-val">$5.5T</span></div>
+    <div class="slider-row"><span class="slider-label">Reserve ratio (%)</span><input type="range" min="1" max="20" value="10" step="1" oninput="updateMoney()"><span class="slider-val" id="res-val">10%</span></div>
+    <div class="slider-row"><span class="slider-label">Savings preference</span><input type="range" min="0" max="100" value="50" step="5" oninput="updateMoney()"><span class="slider-val" id="save-val">50%</span></div>
+    <div class="grid3">
+      <div class="stat"><div class="stat-label">M1 (estimated)</div><div class="stat-val blue" id="m1-out">$5.5T</div></div>
+      <div class="stat"><div class="stat-label">M2 (estimated)</div><div class="stat-val green" id="m2-out">$11.0T</div></div>
+      <div class="stat"><div class="stat-label">Money multiplier</div><div class="stat-val" id="mult-out">2.0×</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Velocity of Money — MV = PQ</div>
+    <div class="formula">MV = PQ &nbsp;→&nbsp; Inflation ≈ M growth + V change − Q growth</div>
+    <div class="accent-stat" style="background:var(--amber-dim);border-color:var(--amber)">
+      <h6><span class="pill pill-amber">Why QE didn't cause inflation in 2008</span></h6>
+      <p>M expanded dramatically — but velocity collapsed as banks hoarded reserves and consumers deleveraged. M↑ × V↓ ≈ stable P. The identity held; inflation didn't spike.</p>
+    </div>
+    <div class="accent-stat" style="background:var(--red-dim);border-color:var(--red)">
+      <h6><span class="pill pill-red">Why inflation surged in 2021</span></h6>
+      <p>M exploded (stimulus checks, loan programs) and velocity recovered fast as lockdowns ended. M↑ × V↑, while supply was constrained = P surged sharply.</p>
+    </div>
+  </div>
+  <div class="ask-buttons">
+    <button class="ask-btn">How banks create money (fractional reserve) ↗</button>
+    <button class="ask-btn">Why the Fed dropped M3 in 2006 ↗</button>
+    <button class="ask-btn">M2 and inflation history ↗</button>
+  </div>
+</div>
+
+<!-- ════════════ AD-AS ════════════ -->
+<div id="s-adas" class="section">
+  <div class="card">
+    <div class="card-title">Aggregate Demand & Aggregate Supply (AD-AS)</div>
+    <div class="card-sub">The "supply and demand" of the entire economy — shows how price levels and real GDP are determined simultaneously. Drag the sliders to shift the curves and observe the equilibrium.</div>
+    <canvas id="adas-canvas"></canvas>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-line" style="background:#3b82f6"></div><span>AD — Aggregate Demand</span></div>
+      <div class="legend-item"><div class="legend-line" style="background:#10b981"></div><span>SRAS — Short-Run Supply</span></div>
+      <div class="legend-item"><div class="legend-line" style="background:#ef4444;border-top:2px dashed #ef4444;height:0"></div><span>LRAS — Potential Output</span></div>
+      <div class="legend-item"><div style="width:10px;height:10px;border-radius:50%;background:#f59e0b"></div><span>Equilibrium point</span></div>
+    </div>
+    <div class="slider-row"><span class="slider-label">AD shift (demand)</span><input type="range" min="-80" max="80" value="0" step="5" id="ad-slider" oninput="drawADAS()"><span class="slider-val" id="ad-val">Neutral</span></div>
+    <div class="slider-row"><span class="slider-label">SRAS shift (supply)</span><input type="range" min="-80" max="80" value="0" step="5" id="sras-slider" oninput="drawADAS()"><span class="slider-val" id="sras-val">Neutral</span></div>
+    <div class="grid3" style="margin-top:6px">
+      <div class="stat"><div class="stat-label">Equilibrium Price Level</div><div class="stat-val" id="eq-price">100</div></div>
+      <div class="stat"><div class="stat-label">GDP vs Potential</div><div class="stat-val sm green" id="eq-gdp">At potential</div></div>
+      <div class="stat"><div class="stat-label">Output Gap</div><div class="stat-val sm green" id="eq-gap">None</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">The Three Curves Explained</div>
+    <div class="accent-stat" style="background:var(--accent-dim);border-color:var(--accent)">
+      <h6><span class="pill pill-blue">AD — Aggregate Demand</span> slopes downward</h6>
+      <p>As price level falls, real wealth rises (wealth effect), exports get cheaper, and lower rates stimulate spending. Shifts right from: stimulus, tax cuts, QE, rising confidence. Shifts left from: tax hikes, rate increases, pessimism.</p>
+    </div>
+    <div class="accent-stat" style="background:var(--green-dim);border-color:var(--green)">
+      <h6><span class="pill pill-green">SRAS — Short-Run Aggregate Supply</span> slopes upward</h6>
+      <p>Higher prices incentivize firms to produce more. Shifts right from: lower input costs (oil drop), technology, immigration. Shifts left from: supply shocks (oil spike), wage increases, natural disasters.</p>
+    </div>
+    <div class="accent-stat" style="background:var(--red-dim);border-color:var(--red)">
+      <h6><span class="pill pill-red">LRAS — Long-Run Aggregate Supply</span> is vertical</h6>
+      <p>Represents full employment output — the economy's potential. In the long run, prices adjust and output returns here regardless of AD. Shifts right only from: technological progress, more labor/capital, institutional improvements.</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Output Gaps — the Engine of Policy Response</div>
+    <div class="compare-grid">
+      <div class="compare-card" style="border-color:var(--red)"><h4><span class="pill pill-red">Inflationary gap</span></h4><ul><li>AD shifted right of LRAS</li><li>Economy "overheating"</li><li>Unemployment below natural rate</li><li>Prices rising fast</li><li>Policy: raise rates, cut spending</li></ul></div>
+      <div class="compare-card" style="border-color:var(--green)"><h4><span class="pill pill-green">Recessionary gap</span></h4><ul><li>AD shifted left of LRAS</li><li>Economy underperforming</li><li>Unemployment above natural rate</li><li>Deflation risk</li><li>Policy: cut rates, stimulus spending</li></ul></div>
+    </div>
+  </div>
+  <div class="ask-buttons">
+    <button class="ask-btn">Stagflation on the AD-AS model ↗</button>
+    <button class="ask-btn">Supply shocks explained ↗</button>
+    <button class="ask-btn">Long-run self-correction mechanism ↗</button>
+  </div>
+</div>
+
+<!-- ════════════ MONETARY POLICY ════════════ -->
+<div id="s-monetary" class="section">
+  <div class="card">
+    <div class="card-title">Monetary Policy — The Central Bank</div>
+    <div class="card-sub">Controlled by a nation's central bank (Fed in the US, Bank Indonesia, ECB in Europe). Their mandate: manage money supply, control inflation, and maintain stable economic growth.</div>
+    <div class="compare-grid">
+      <div class="compare-card" style="border-color:var(--green)"><h4><span class="pill pill-green">Expansionary (Easy Money)</span></h4><ul><li>Used during recessions</li><li>Lowers interest rates</li><li>Buys government bonds (QE)</li><li>Increases money supply (M1↑)</li><li>Makes borrowing cheap</li><li>→ Businesses invest, consumers spend</li><li>→ AD shifts right</li></ul></div>
+      <div class="compare-card" style="border-color:var(--red)"><h4><span class="pill pill-red">Contractionary (Tight Money)</span></h4><ul><li>Used when economy overheats</li><li>Raises interest rates</li><li>Sells bonds / QT</li><li>Reduces money supply</li><li>Makes borrowing expensive</li><li>→ Spending and investment fall</li><li>→ AD shifts left</li></ul></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Tools of the Central Bank</div>
+    <div class="tool-row"><span class="tool-icon">🎯</span><div><h6>Policy rate (Fed Funds Rate)</h6><p>The overnight rate banks charge each other — the primary lever. All other rates cascade from it.</p></div></div>
+    <div class="tool-row"><span class="tool-icon">📈</span><div><h6>Open Market Operations (OMO)</h6><p>Buying bonds injects money (expansionary). Selling bonds pulls money out (contractionary). The most frequently used tool.</p></div></div>
+    <div class="tool-row"><span class="tool-icon">🏦</span><div><h6>Reserve requirements</h6><p>The fraction of deposits banks must hold. Lowering it frees up more money for lending, expanding M2.</p></div></div>
+    <div class="tool-row"><span class="tool-icon">🪟</span><div><h6>Discount window</h6><p>Emergency lending to banks in distress. The "lender of last resort" function that prevents bank runs from cascading.</p></div></div>
+    <div class="tool-row"><span class="tool-icon">💬</span><div><h6>Forward guidance</h6><p>Communicating future intentions moves markets immediately — even without any policy action. Expectations drive behavior.</p></div></div>
+    <div class="tool-row"><span class="tool-icon">🔁</span><div><h6>Quantitative Easing / Tightening (QE/QT)</h6><p>Large-scale asset purchases or sales used when rates hit zero and conventional tools are exhausted.</p></div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Monetary Policy Simulator</div>
+    <div class="slider-row"><span class="slider-label">Policy rate</span><input type="range" min="0" max="10" value="5" step="0.25" oninput="updateMonPol()"><span class="slider-val" id="mp-rate">5.00%</span></div>
+    <div class="slider-row"><span class="slider-label">QE/QT scale ($T)</span><input type="range" min="-4" max="4" value="0" step="0.5" oninput="updateMonPol()"><span class="slider-val" id="mp-qe">$0T</span></div>
+    <div class="grid2">
+      <div class="stat"><div class="stat-label">Policy stance</div><div class="stat-val sm" id="mp-stance">Neutral</div></div>
+      <div class="stat"><div class="stat-label">Expected effect</div><div class="stat-val sm" id="mp-effect">Balanced</div></div>
+    </div>
+    <div class="grid3">
+      <div class="stat"><div class="stat-label">Inflation impact</div><div class="stat-val sm" id="mp-infl">Neutral</div></div>
+      <div class="stat"><div class="stat-label">Growth impact</div><div class="stat-val sm" id="mp-growth">Neutral</div></div>
+      <div class="stat"><div class="stat-label">Currency effect</div><div class="stat-val sm" id="mp-fx">Stable</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Limitations of Monetary Policy</div>
+    <div class="accent-stat" style="background:var(--amber-dim);border-color:var(--amber)">
+      <h6><span class="pill pill-amber">Time lag</span></h6>
+      <p>Rate changes take 12–18 months to fully ripple through the economy. The Fed is always fighting yesterday's problem.</p>
+    </div>
+    <div class="accent-stat" style="background:var(--red-dim);border-color:var(--red)">
+      <h6><span class="pill pill-red">Zero lower bound</span></h6>
+      <p>Rates can't go much below zero. Once there, conventional tools stop working — hence QE as the unconventional alternative.</p>
+    </div>
+    <div class="accent-stat" style="background:var(--accent-dim);border-color:var(--accent)">
+      <h6><span class="pill pill-blue">Pushing on a string</span></h6>
+      <p>Low rates don't guarantee borrowing. If confidence is low, businesses won't borrow even at 0% — as seen in Japan's "lost decade."</p>
+    </div>
+  </div>
+  <div class="ask-buttons">
+    <button class="ask-btn">Bank Indonesia vs the Federal Reserve ↗</button>
+    <button class="ask-btn">Central bank independence and inflation ↗</button>
+    <button class="ask-btn">Japan's lost decade explained ↗</button>
+  </div>
+</div>
+
+<!-- ════════════ FISCAL POLICY ════════════ -->
+<div id="s-fiscal" class="section">
+  <div class="card">
+    <div class="card-title">Fiscal Policy — The Government</div>
+    <div class="card-sub">While the central bank manages money, the government manages the budget through taxation and spending — directly shifting aggregate demand.</div>
+    <div class="compare-grid">
+      <div class="compare-card" style="border-color:var(--green)"><h4><span class="pill pill-green">Expansionary Fiscal Policy</span></h4><ul><li>Used during recessions</li><li>Increase government spending</li><li>Cut taxes (more disposable income)</li><li>Infrastructure, transfers, subsidies</li><li>→ C and G in GDP formula rise</li><li>→ AD shifts right → GDP rises</li><li>Often creates budget deficit</li></ul></div>
+      <div class="compare-card" style="border-color:var(--red)"><h4><span class="pill pill-red">Contractionary Fiscal Policy</span></h4><ul><li>Used when economy overheats</li><li>Reduce government spending</li><li>Raise taxes (less disposable income)</li><li>Cut subsidies, trim transfers</li><li>→ C and G in GDP formula fall</li><li>→ AD shifts left → cools demand</li><li>Reduces deficit or builds surplus</li></ul></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Fiscal Policy Simulator</div>
+    <div class="slider-row"><span class="slider-label">Govt spending ($B)</span><input type="range" min="-500" max="500" value="0" step="50" oninput="updateFiscal()"><span class="slider-val" id="fp-spend">$0B</span></div>
+    <div class="slider-row"><span class="slider-label">Tax rate change</span><input type="range" min="-10" max="10" value="0" step="0.5" oninput="updateFiscal()"><span class="slider-val" id="fp-tax">0%</span></div>
+    <div class="slider-row"><span class="slider-label">Fiscal multiplier</span><input type="range" min="0.5" max="3" value="1.5" step="0.1" oninput="updateFiscal()"><span class="slider-val" id="fp-mult">1.5×</span></div>
+    <div class="grid2">
+      <div class="stat"><div class="stat-label">GDP impact (est.)</div><div class="stat-val" id="fp-gdp">$0B</div></div>
+      <div class="stat"><div class="stat-label">Budget effect</div><div class="stat-val sm" id="fp-budget">Balanced</div></div>
+    </div>
+    <div class="grid3">
+      <div class="stat"><div class="stat-label">Policy stance</div><div class="stat-val sm" id="fp-stance">Neutral</div></div>
+      <div class="stat"><div class="stat-label">Inflation pressure</div><div class="stat-val sm" id="fp-infl">Low</div></div>
+      <div class="stat"><div class="stat-label">AD shift</div><div class="stat-val sm" id="fp-ad">None</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Fiscal vs. Monetary Policy</div>
+    <table>
+      <thead><tr><th>Dimension</th><th>Fiscal (Govt)</th><th>Monetary (Central Bank)</th></tr></thead>
+      <tbody>
+        <tr><td>Controlled by</td><td>Legislature / Ministry</td><td>Independent central bank</td></tr>
+        <tr><td>Speed</td><td>Slow (budget process)</td><td>Fast (rate decisions)</td></tr>
+        <tr><td>Works via</td><td>Spending & taxes</td><td>Interest rates & money supply</td></tr>
+        <tr><td>Best for</td><td>Deep recessions</td><td>Inflation control</td></tr>
+        <tr><td>Downside risk</td><td>Debt accumulation</td><td>Asset bubbles</td></tr>
+        <tr><td>Political bias</td><td>High (elections)</td><td>Low (independent mandate)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">Key Fiscal Concepts</div>
+    <div class="accent-stat" style="background:var(--amber-dim);border-color:var(--amber)">
+      <h6><span class="pill pill-amber">Fiscal multiplier</span></h6>
+      <p>$1 of government spending generates more than $1 of GDP because the recipient spends it again (MPC effect). Higher in recessions, lower when economy is at capacity.</p>
+    </div>
+    <div class="accent-stat" style="background:var(--red-dim);border-color:var(--red)">
+      <h6><span class="pill pill-red">Crowding out</span></h6>
+      <p>Heavy government borrowing raises interest rates, squeezing out private investment. Key criticism of large deficits — though less severe when private demand is weak.</p>
+    </div>
+    <div class="accent-stat" style="background:var(--green-dim);border-color:var(--green)">
+      <h6><span class="pill pill-green">Automatic stabilizers</span></h6>
+      <p>Unemployment insurance and progressive taxes automatically boost spending in downturns and cool it in booms — without any new legislation required.</p>
+    </div>
+  </div>
+  <div class="ask-buttons">
+    <button class="ask-btn">Fiscal multiplier deep dive ↗</button>
+    <button class="ask-btn">Crowding out: when does it matter? ↗</button>
+    <button class="ask-btn">COVID stimulus and inflation ↗</button>
+  </div>
+</div>
+
+<!-- ════════════ OPEN ECONOMY ════════════ -->
+<div id="s-open" class="section">
+  <div class="card">
+    <div class="card-title">The Open Economy & Global Linkages</div>
+    <div class="card-sub">No economy exists in a vacuum. Trade, capital flows, and exchange rates link all economies together — and macroeconomic shifts ripple through global markets within seconds.</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Exchange Rates</div>
+    <div class="card-sub">The price of one currency in terms of another. Driven by interest rate differentials, inflation gaps, trade balances, and market sentiment.</div>
+    <div class="formula">Real exchange rate = Nominal rate × (P_domestic / P_foreign)</div>
+    <div class="compare-grid">
+      <div class="compare-card" style="border-color:var(--green)"><h4><span class="pill pill-green">Currency appreciates when:</span></h4><ul><li>Interest rates rise (capital inflows)</li><li>Trade surplus grows</li><li>Inflation lower than trading partners</li><li>Safe-haven demand spikes</li><li>Central bank buys own currency</li></ul></div>
+      <div class="compare-card" style="border-color:var(--red)"><h4><span class="pill pill-red">Currency depreciates when:</span></h4><ul><li>Rates fall or QE starts</li><li>Trade deficit widens</li><li>Inflation higher than peers</li><li>Political/economic uncertainty</li><li>Capital flees to safer assets</li></ul></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Balance of Payments (BoP)</div>
+    <div class="card-sub">A complete record of all economic transactions between a country's residents and the rest of the world. Always sums to zero — every deficit in one account must be offset by a surplus in another.</div>
+    <div class="bop-section" style="border-color:var(--accent)">
+      <h5><span class="pill pill-blue">Current Account</span></h5>
+      <div class="bop-item"><span>Trade in goods (merchandise)</span><span>Exports − Imports of physical goods</span></div>
+      <div class="bop-item"><span>Trade in services</span><span>Tourism, finance, software</span></div>
+      <div class="bop-item"><span>Primary income</span><span>Investment returns, wages across borders</span></div>
+      <div class="bop-item"><span>Secondary income</span><span>Remittances, foreign aid</span></div>
+    </div>
+    <div style="text-align:center;color:var(--text3);font-size:13px;padding:6px 0">+ must balance with ↓</div>
+    <div class="bop-section" style="border-color:var(--green)">
+      <h5><span class="pill pill-green">Capital & Financial Account</span></h5>
+      <div class="bop-item"><span>Foreign Direct Investment (FDI)</span><span>Building factories, acquiring companies</span></div>
+      <div class="bop-item"><span>Portfolio investment</span><span>Buying stocks and bonds abroad</span></div>
+      <div class="bop-item"><span>Reserve assets</span><span>Central bank's forex reserves</span></div>
+      <div class="bop-item"><span>Other investment</span><span>Bank loans, trade credit</span></div>
+    </div>
+    <p style="font-size:12px;color:var(--text3);margin-top:10px">Key insight: A current account deficit must be financed by a financial account surplus — someone abroad must lend or invest to cover the gap.</p>
+  </div>
+  <div class="card">
+    <div class="card-title">Asset Correlations — How Macro Shifts Move Markets</div>
+    <div class="card-sub">Adjust interest rates and USD strength to see how each asset class responds.</div>
+    <div class="slider-row"><span class="slider-label">Interest rate change</span><input type="range" min="-5" max="5" value="0" step="0.5" oninput="updateAssets()"><span class="slider-val" id="rate-chg">0%</span></div>
+    <div class="slider-row"><span class="slider-label">USD strength</span><input type="range" min="-20" max="20" value="0" step="2" oninput="updateAssets()"><span class="slider-val" id="usd-chg">0</span></div>
+    <div style="margin-top:8px">
+      <div class="asset-row"><span class="asset-icon">📊</span><span class="asset-name">Equities</span><div class="asset-bar-wrap"><div class="asset-bar" id="bar-eq" style="width:50%;background:#3b82f6"></div></div><span class="asset-effect" id="eff-eq" style="background:var(--surface2);color:var(--text2)">Neutral</span></div>
+      <div class="asset-row"><span class="asset-icon">🏛️</span><span class="asset-name">Bonds</span><div class="asset-bar-wrap"><div class="asset-bar" id="bar-bo" style="width:50%;background:#8b5cf6"></div></div><span class="asset-effect" id="eff-bo" style="background:var(--surface2);color:var(--text2)">Neutral</span></div>
+      <div class="asset-row"><span class="asset-icon">🥇</span><span class="asset-name">Gold</span><div class="asset-bar-wrap"><div class="asset-bar" id="bar-go" style="width:50%;background:#f59e0b"></div></div><span class="asset-effect" id="eff-go" style="background:var(--surface2);color:var(--text2)">Neutral</span></div>
+      <div class="asset-row"><span class="asset-icon">🛢️</span><span class="asset-name">Oil / Commodities</span><div class="asset-bar-wrap"><div class="asset-bar" id="bar-oi" style="width:50%;background:#ef4444"></div></div><span class="asset-effect" id="eff-oi" style="background:var(--surface2);color:var(--text2)">Neutral</span></div>
+      <div class="asset-row"><span class="asset-icon">💵</span><span class="asset-name">USD (DXY)</span><div class="asset-bar-wrap"><div class="asset-bar" id="bar-fx" style="width:50%;background:#10b981"></div></div><span class="asset-effect" id="eff-fx" style="background:var(--surface2);color:var(--text2)">Neutral</span></div>
+      <div class="asset-row"><span class="asset-icon">🌏</span><span class="asset-name">EM Assets</span><div class="asset-bar-wrap"><div class="asset-bar" id="bar-em" style="width:50%;background:#ec4899"></div></div><span class="asset-effect" id="eff-em" style="background:var(--surface2);color:var(--text2)">Neutral</span></div>
+    </div>
+  </div>
+  <div class="ask-buttons">
+    <button class="ask-btn">The impossible trinity (Mundell-Fleming) ↗</button>
+    <button class="ask-btn">How current account deficits work ↗</button>
+    <button class="ask-btn">Rising US rates and emerging markets ↗</button>
+    <button class="ask-btn">Capital flight explained ↗</button>
+  </div>
+</div>
+
+<!-- ════════════ PPP ════════════ -->
+<div id="s-ppp" class="section">
+  <div class="card">
+    <div class="card-title">Purchasing Power Parity (PPP)</div>
+    <div class="card-sub">PPP holds that identical goods should cost the same across countries once you account for exchange rates — giving a truer picture of living standards than raw GDP or market rates alone.</div>
+    <div class="formula">PPP Rate = Price of basket (domestic) / Price of basket (foreign)</div>
+    <div class="compare-grid">
+      <div class="compare-card" style="border-color:var(--accent)"><h4><span class="pill pill-blue">Absolute PPP</span></h4><ul><li>Exchange rates should equal price ratios</li><li>A Big Mac costs the same everywhere</li><li>Rarely holds in practice</li><li>Useful as a long-run benchmark</li></ul></div>
+      <div class="compare-card"><h4><span class="pill pill-green">Relative PPP</span></h4><ul><li>Focuses on rate of change</li><li>% exchange rate change ≈ inflation gap</li><li>More realistic & widely used</li><li>Holds better over long periods</li></ul></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">The Big Mac Index — PPP Made Simple</div>
+    <div class="card-sub">If a Big Mac costs $5.58 in the US and less abroad, that foreign currency may be undervalued relative to PPP.</div>
+    <div class="ppp-row"><span class="ppp-flag">🇺🇸</span><span class="ppp-country">USA (base)</span><div class="ppp-bar-wrap"><div class="ppp-bar" style="width:58%;background:#3b82f6"></div></div><span class="ppp-val">$5.58</span><span class="ppp-tag" style="background:var(--surface2);color:var(--text2)">Baseline</span></div>
+    <div class="ppp-row"><span class="ppp-flag">🇨🇭</span><span class="ppp-country">Switzerland</span><div class="ppp-bar-wrap"><div class="ppp-bar" style="width:82%;background:#ef4444"></div></div><span class="ppp-val">$8.17</span><span class="ppp-tag" style="background:var(--red-dim);color:var(--red)">+46% high</span></div>
+    <div class="ppp-row"><span class="ppp-flag">🇬🇧</span><span class="ppp-country">UK</span><div class="ppp-bar-wrap"><div class="ppp-bar" style="width:62%;background:#f59e0b"></div></div><span class="ppp-val">$5.98</span><span class="ppp-tag" style="background:var(--amber-dim);color:var(--amber)">+7% slight</span></div>
+    <div class="ppp-row"><span class="ppp-flag">🇯🇵</span><span class="ppp-country">Japan</span><div class="ppp-bar-wrap"><div class="ppp-bar" style="width:36%;background:#10b981"></div></div><span class="ppp-val">$3.58</span><span class="ppp-tag" style="background:var(--green-dim);color:var(--green)">−36% low</span></div>
+    <div class="ppp-row"><span class="ppp-flag">🇮🇩</span><span class="ppp-country">Indonesia</span><div class="ppp-bar-wrap"><div class="ppp-bar" style="width:28%;background:#10b981"></div></div><span class="ppp-val">$2.74</span><span class="ppp-tag" style="background:var(--green-dim);color:var(--green)">−51% low</span></div>
+    <div class="ppp-row"><span class="ppp-flag">🇮🇳</span><span class="ppp-country">India</span><div class="ppp-bar-wrap"><div class="ppp-bar" style="width:22%;background:#10b981"></div></div><span class="ppp-val">$2.18</span><span class="ppp-tag" style="background:var(--green-dim);color:var(--green)">−61% low</span></div>
+  </div>
+  <div class="card">
+    <div class="card-title">PPP-Adjusted GDP Simulator</div>
+    <div class="card-sub">PPP adjusts GDP to reflect what money actually buys locally — crucial for comparing living standards across countries.</div>
+    <div class="slider-row"><span class="slider-label">Nominal GDP ($T)</span><input type="range" min="0.5" max="30" value="3.5" step="0.5" oninput="updatePPP()"><span class="slider-val" id="nom-gdp-val">$3.5T</span></div>
+    <div class="slider-row"><span class="slider-label">Population (M)</span><input type="range" min="5" max="1400" value="275" step="5" oninput="updatePPP()"><span class="slider-val" id="pop-val">275M</span></div>
+    <div class="slider-row"><span class="slider-label">Price level vs US (%)</span><input type="range" min="20" max="150" value="35" oninput="updatePPP()"><span class="slider-val" id="price-val">35%</span></div>
+    <div class="grid3">
+      <div class="stat"><div class="stat-label">Nominal GDP/capita</div><div class="stat-val" id="nom-capita" style="font-size:15px">$12,727</div></div>
+      <div class="stat"><div class="stat-label">PPP GDP/capita</div><div class="stat-val green" id="ppp-capita" style="font-size:15px">$36,364</div></div>
+      <div class="stat"><div class="stat-label">PPP adjustment</div><div class="stat-val green" id="ppp-mult" style="font-size:15px">+186%</div></div>
+    </div>
+  </div>
+  <div class="ask-buttons">
+    <button class="ask-btn">PPP, QE & exchange rates ↗</button>
+    <button class="ask-btn">China's PPP vs nominal GDP ↗</button>
+    <button class="ask-btn">Balassa-Samuelson effect ↗</button>
+    <button class="ask-btn">Geo-arbitrage for remote workers ↗</button>
+  </div>
+</div>
+
+<!-- ════════════ BUSINESS CYCLE ════════════ -->
+<div id="s-cycle" class="section">
+  <div class="card">
+    <div class="card-title">The Business Cycle</div>
+    <div class="card-sub">Economies naturally expand and contract in recurring patterns. Each phase has distinct characteristics and calls for different policy responses.</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:1rem">
+    <div class="card" style="border-color:var(--green);margin-bottom:0">
+      <div style="font-size:13px;font-weight:600;margin-bottom:4px"><span class="pill pill-green">Expansion</span></div>
+      <div style="font-size:13px;color:var(--text2)">GDP rising, unemployment falling, consumer confidence high. AD shifts right. Fed may tighten. Fiscal stance may turn contractionary to prevent overheating.</div>
+    </div>
+    <div class="card" style="border-color:var(--amber);margin-bottom:0">
+      <div style="font-size:13px;font-weight:600;margin-bottom:4px"><span class="pill pill-amber">Peak</span></div>
+      <div style="font-size:13px;color:var(--text2)">Highest point of output. Inflationary gap — AD is right of LRAS. Labor markets tight, rates at or near peak. Turning point into contraction.</div>
+    </div>
+    <div class="card" style="border-color:var(--red);margin-bottom:0">
+      <div style="font-size:13px;font-weight:600;margin-bottom:4px"><span class="pill pill-red">Contraction / Recession</span></div>
+      <div style="font-size:13px;color:var(--text2)">GDP falls for 2+ consecutive quarters. Recessionary gap — AD left of LRAS. Fed cuts rates, government turns to expansionary fiscal policy.</div>
+    </div>
+    <div class="card" style="border-color:var(--accent);margin-bottom:0">
+      <div style="font-size:13px;font-weight:600;margin-bottom:4px"><span class="pill pill-blue">Trough</span></div>
+      <div style="font-size:13px;color:var(--text2)">Lowest point. Unemployment peaks, output bottoms. Rates at minimum, maximum stimulus deployed. Recovery begins as confidence and investment slowly return.</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">All Indicators by Phase</div>
+    <table>
+      <thead><tr><th>Indicator</th><th>Expansion</th><th>Recession</th></tr></thead>
+      <tbody>
+        <tr><td>GDP</td><td style="color:var(--green)">↑ Rising</td><td style="color:var(--red)">↓ Falling</td></tr>
+        <tr><td>Unemployment</td><td style="color:var(--green)">↓ Falling</td><td style="color:var(--red)">↑ Rising</td></tr>
+        <tr><td>Inflation (CPI)</td><td style="color:var(--amber)">↑ Rising</td><td style="color:var(--green)">↓ Falling</td></tr>
+        <tr><td>Policy rates</td><td style="color:var(--amber)">↑ Higher</td><td style="color:var(--green)">↓ Cut</td></tr>
+        <tr><td>M2 growth</td><td style="color:var(--amber)">↑ Faster</td><td style="color:var(--green)">↓ Slower</td></tr>
+        <tr><td>Govt deficit</td><td style="color:var(--green)">↓ Smaller</td><td style="color:var(--red)">↑ Larger</td></tr>
+        <tr><td>Asset prices</td><td style="color:var(--green)">↑ Rising</td><td style="color:var(--red)">↓ Falling</td></tr>
+        <tr><td>Consumer confidence</td><td style="color:var(--green)">↑ High</td><td style="color:var(--red)">↓ Low</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="ask-buttons">
+    <button class="ask-btn">Recession vs Depression ↗</button>
+    <button class="ask-btn">Leading vs lagging indicators ↗</button>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  Macroeconomics Learning Hub · Interactive reference tool · All figures approximate
+</footer>
+
+<script>
+// ── Navigation ──────────────────────────────────────────
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('s-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if (id === 'adas') setTimeout(drawADAS, 80);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── GDP ──────────────────────────────────────────────────
+function updateGDP(comp, val) {
+  const labels = { c: 'c-val', i: 'i-val', g: 'g-val' };
+  const display = { c: 'cv', i: 'iv', g: 'gv' };
+  document.getElementById(labels[comp]).textContent = val + '%';
+  document.getElementById(display[comp]).textContent = val + '%';
+  const c = parseInt(document.getElementById('cv').textContent);
+  const i = parseInt(document.getElementById('iv').textContent);
+  const g = parseInt(document.getElementById('gv').textContent);
+  const xm = 100 - c - i - g;
+  const el = document.getElementById('xm-val');
+  el.textContent = (xm >= 0 ? '+' : '') + xm + '%';
+  el.className = 'stat-val ' + (xm < 0 ? 'red' : 'green');
+}
+
+// ── Inflation ────────────────────────────────────────────
+function calcInflation() {
+  const inputs = document.querySelectorAll('#s-inflation input[type=range]');
+  const cpi1 = parseInt(inputs[0].value), cpi2 = parseInt(inputs[1].value);
+  document.getElementById('cpi1v').textContent = cpi1;
+  document.getElementById('cpi2v').textContent = cpi2;
+  const rate = ((cpi2 - cpi1) / cpi1 * 100).toFixed(1);
+  const el = document.getElementById('infl-rate');
+  el.textContent = rate + '%';
+  el.className = 'stat-val ' + (parseFloat(rate) > 4 ? 'red' : parseFloat(rate) > 2 ? 'amber' : 'green');
+}
+
+// ── Unemployment / Okun ──────────────────────────────────
+function okun(val) {
+  document.getElementById('uval').textContent = parseFloat(val).toFixed(1) + '%';
+  const diff = (parseFloat(val) - 4) * -2;
+  const el = document.getElementById('gdp-impact');
+  el.textContent = (diff >= 0 ? '+' : '') + diff.toFixed(1) + '%';
+  el.className = 'stat-val ' + (diff >= 0 ? 'green' : 'red');
+  const v = parseFloat(val);
+  const stateEl = document.getElementById('econ-state');
+  const states = [[3.5, 'Booming', 'green'], [5.5, 'Healthy', 'green'], [7.5, 'Slowing', 'amber'], [99, 'Recession', 'red']];
+  for (const [threshold, label, cls] of states) {
+    if (v < threshold) { stateEl.textContent = label; stateEl.className = 'stat-val sm ' + cls; break; }
+  }
+}
+
+// ── Interest Rates ───────────────────────────────────────
+function updateRates(val) {
+  const r = parseFloat(val);
+  document.getElementById('ffr-val').textContent = r.toFixed(2) + '%';
+  document.getElementById('mortgage-val').textContent = (r + 2.05).toFixed(2) + '%';
+  document.getElementById('auto-val').textContent = (r + 2.85).toFixed(2) + '%';
+  document.getElementById('savings-val').textContent = Math.max(0.05, r - 0.25).toFixed(2) + '%';
+}
+
+// ── Money Supply ─────────────────────────────────────────
+function updateMoney() {
+  const sliders = document.querySelectorAll('#s-money input[type=range]');
+  const base = parseFloat(sliders[0].value);
+  const res = parseFloat(sliders[1].value) / 100;
+  const savePref = parseFloat(sliders[2].value) / 100;
+  document.getElementById('base-val').textContent = '$' + base.toFixed(1) + 'T';
+  document.getElementById('res-val').textContent = Math.round(res * 100) + '%';
+  document.getElementById('save-val').textContent = Math.round(savePref * 100) + '%';
+  const m1 = base;
+  const m2 = Math.min(base * (1 / res) * (1 + savePref), base * 15);
+  document.getElementById('m1-out').textContent = '$' + m1.toFixed(1) + 'T';
+  document.getElementById('m2-out').textContent = '$' + m2.toFixed(1) + 'T';
+  document.getElementById('mult-out').textContent = (m2 / m1).toFixed(1) + '×';
+}
+
+// ── AD-AS Diagram ────────────────────────────────────────
+function drawADAS() {
+  const canvas = document.getElementById('adas-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.clientWidth || 600, H = 240;
+  canvas.width = W; canvas.height = H;
+  const pad = { l: 42, r: 24, t: 18, b: 36 };
+  const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+
+  const adShift = parseInt(document.getElementById('ad-slider').value);
+  const srasShift = parseInt(document.getElementById('sras-slider').value);
+
+  document.getElementById('ad-val').textContent = adShift > 20 ? 'Expanding ▶' : adShift < -20 ? '◀ Contracting' : 'Neutral';
+  document.getElementById('sras-val').textContent = srasShift > 20 ? 'Expanding ▶' : srasShift < -20 ? '◀ Contracting' : 'Neutral';
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Background
+  ctx.fillStyle = '#161b27'; ctx.fillRect(0, 0, W, H);
+
+  // Grid lines
+  ctx.strokeStyle = '#2e3a52'; ctx.lineWidth = 1;
+  for (let i = 1; i < 4; i++) {
+    ctx.beginPath(); ctx.moveTo(pad.l + cw * i / 4, pad.t); ctx.lineTo(pad.l + cw * i / 4, pad.t + ch); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pad.l, pad.t + ch * i / 4); ctx.lineTo(pad.l + cw, pad.t + ch * i / 4); ctx.stroke();
+  }
+
+  // Axes
+  ctx.strokeStyle = '#3d4f6e'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t + ch); ctx.lineTo(pad.l + cw, pad.t + ch); ctx.stroke();
+
+  // Axis labels
+  ctx.fillStyle = '#5d6e89'; ctx.font = '11px Inter, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('Real GDP (Output →)', pad.l + cw / 2, H - 6);
+  ctx.save(); ctx.translate(13, pad.t + ch / 2); ctx.rotate(-Math.PI / 2);
+  ctx.fillText('↑ Price Level', 0, 0); ctx.restore();
+
+  // LRAS
+  const lrasX = pad.l + cw * 0.58;
+  ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2; ctx.setLineDash([8, 5]);
+  ctx.beginPath(); ctx.moveTo(lrasX, pad.t); ctx.lineTo(lrasX, pad.t + ch); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#ef4444'; ctx.font = 'bold 11px Inter, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('LRAS', lrasX, pad.t + 12);
+
+  // AD curve
+  const adOff = adShift * 0.65;
+  ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(pad.l + 12 + adOff, pad.t + 12);
+  ctx.bezierCurveTo(
+    pad.l + cw * 0.38 + adOff, pad.t + 22,
+    pad.l + cw * 0.62 + adOff, pad.t + ch * 0.62,
+    pad.l + cw - 10 + adOff, pad.t + ch - 10
+  );
+  ctx.stroke();
+  ctx.fillStyle = '#3b82f6'; ctx.font = 'bold 11px Inter, sans-serif'; ctx.textAlign = 'left';
+  const adLX = Math.min(pad.l + cw - 4, pad.l + cw - 10 + adOff + 5);
+  ctx.fillText('AD', Math.max(pad.l + 2, adLX), pad.t + ch - 12);
+
+  // SRAS curve
+  const srasOff = srasShift * 0.65;
+  ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(pad.l + 10 + srasOff, pad.t + ch - 12);
+  ctx.bezierCurveTo(
+    pad.l + cw * 0.28 + srasOff, pad.t + ch * 0.72,
+    pad.l + cw * 0.6 + srasOff, pad.t + ch * 0.22,
+    pad.l + cw - 10 + srasOff, pad.t + 12
+  );
+  ctx.stroke();
+  ctx.fillStyle = '#10b981'; ctx.font = 'bold 11px Inter, sans-serif'; ctx.textAlign = 'left';
+  const srasLX = Math.min(pad.l + cw - 2, pad.l + cw - 10 + srasOff + 3);
+  ctx.fillText('SRAS', Math.max(pad.l + 2, srasLX), pad.t + 20);
+
+  // Equilibrium dot
+  const eqX = Math.max(pad.l + 8, Math.min(pad.l + cw - 8, pad.l + cw * 0.5 + (adOff + srasOff) * 0.32));
+  const eqY = Math.max(pad.t + 8, Math.min(pad.t + ch - 8, pad.t + ch * 0.46 - adOff * 0.14 + srasOff * 0.1));
+  ctx.fillStyle = '#f59e0b';
+  ctx.beginPath(); ctx.arc(eqX, eqY, 5.5, 0, Math.PI * 2); ctx.fill();
+
+  // Outputs
+  const price = Math.round(100 + adShift * 0.4 - srasShift * 0.3);
+  document.getElementById('eq-price').textContent = price;
+  const gap = adShift - srasShift;
+  const gdpEl = document.getElementById('eq-gdp');
+  const gapEl = document.getElementById('eq-gap');
+  if (gap > 25) { gdpEl.textContent = 'Above potential'; gdpEl.className = 'stat-val sm red'; gapEl.textContent = 'Inflationary'; gapEl.className = 'stat-val sm red'; }
+  else if (gap < -25) { gdpEl.textContent = 'Below potential'; gdpEl.className = 'stat-val sm amber'; gapEl.textContent = 'Recessionary'; gapEl.className = 'stat-val sm amber'; }
+  else { gdpEl.textContent = 'At potential'; gdpEl.className = 'stat-val sm green'; gapEl.textContent = 'None'; gapEl.className = 'stat-val sm green'; }
+}
+
+setTimeout(drawADAS, 200);
+window.addEventListener('resize', drawADAS);
+
+// ── Monetary Policy ──────────────────────────────────────
+function updateMonPol() {
+  const sliders = document.querySelectorAll('#s-monetary input[type=range]');
+  const rate = parseFloat(sliders[0].value);
+  const qe = parseFloat(sliders[1].value);
+  document.getElementById('mp-rate').textContent = rate.toFixed(2) + '%';
+  document.getElementById('mp-qe').textContent = (qe >= 0 ? '+$' : '-$') + Math.abs(qe).toFixed(1) + 'T';
+  const score = -rate * 0.5 + qe * 1.5;
+  const defs = [
+    ['mp-stance', score > 2 ? ['Expansionary', 'green'] : score < -2 ? ['Contractionary', 'red'] : ['Neutral', '']],
+    ['mp-effect', score > 2 ? ['Stimulative', 'green'] : score < -2 ? ['Tightening', 'red'] : ['Balanced', '']],
+    ['mp-infl', score > 2 ? ['Rising ↑', 'amber'] : score < -2 ? ['Falling ↓', 'green'] : ['Stable', '']],
+    ['mp-growth', score > 2 ? ['Rising ↑', 'green'] : score < -2 ? ['Slowing ↓', 'amber'] : ['Stable', '']],
+    ['mp-fx', score > 2 ? ['Weakening', 'red'] : score < -2 ? ['Strengthening', 'green'] : ['Stable', '']],
+  ];
+  defs.forEach(([id, [text, cls]]) => { const el = document.getElementById(id); el.textContent = text; el.className = 'stat-val sm ' + cls; });
+}
+
+// ── Fiscal Policy ────────────────────────────────────────
+function updateFiscal() {
+  const sliders = document.querySelectorAll('#s-fiscal input[type=range]');
+  const spend = parseFloat(sliders[0].value);
+  const tax = parseFloat(sliders[1].value);
+  const mult = parseFloat(sliders[2].value);
+  document.getElementById('fp-spend').textContent = (spend >= 0 ? '+' : '') + '$' + spend.toFixed(0) + 'B';
+  document.getElementById('fp-tax').textContent = (tax >= 0 ? '+' : '') + tax.toFixed(1) + '%';
+  document.getElementById('fp-mult').textContent = mult.toFixed(1) + '×';
+  const taxEffect = -tax * 200;
+  const gdpImpact = (spend + taxEffect) * mult;
+  const gdpEl = document.getElementById('fp-gdp');
+  gdpEl.textContent = (gdpImpact >= 0 ? '+' : '') + '$' + Math.round(gdpImpact) + 'B';
+  gdpEl.className = 'stat-val ' + (gdpImpact > 50 ? 'green' : gdpImpact < -50 ? 'red' : '');
+  const budgetEffect = spend - tax * 300;
+  const budgetEl = document.getElementById('fp-budget');
+  budgetEl.textContent = budgetEffect > 50 ? 'Deficit ↑' : budgetEffect < -50 ? 'Surplus ↑' : 'Balanced';
+  budgetEl.className = 'stat-val sm ' + (budgetEffect > 50 ? 'red' : budgetEffect < -50 ? 'green' : '');
+  const net = spend - tax * 150;
+  const stance = document.getElementById('fp-stance');
+  const infl = document.getElementById('fp-infl');
+  const ad = document.getElementById('fp-ad');
+  if (net > 100) { stance.textContent = 'Expansionary'; stance.className = 'stat-val sm green'; infl.textContent = 'Rising'; infl.className = 'stat-val sm amber'; ad.textContent = 'Shifts Right ▶'; ad.className = 'stat-val sm green'; }
+  else if (net < -100) { stance.textContent = 'Contractionary'; stance.className = 'stat-val sm red'; infl.textContent = 'Falling'; infl.className = 'stat-val sm green'; ad.textContent = '◀ Shifts Left'; ad.className = 'stat-val sm red'; }
+  else { stance.textContent = 'Neutral'; stance.className = 'stat-val sm'; infl.textContent = 'Low'; infl.className = 'stat-val sm'; ad.textContent = 'Minimal'; ad.className = 'stat-val sm'; }
+}
+
+// ── Asset Correlations ───────────────────────────────────
+function updateAssets() {
+  const sliders = document.querySelectorAll('#s-open input[type=range]');
+  const rateChg = parseFloat(sliders[0].value);
+  const usdChg = parseFloat(sliders[1].value);
+  document.getElementById('rate-chg').textContent = (rateChg >= 0 ? '+' : '') + rateChg.toFixed(1) + '%';
+  document.getElementById('usd-chg').textContent = (usdChg >= 0 ? '+' : '') + usdChg;
+  const assets = [
+    ['eq', -rateChg * 1.2 - usdChg * 0.3],
+    ['bo', -rateChg * 2.0 - usdChg * 0.1],
+    ['go', -rateChg * 1.0 - usdChg * 0.8],
+    ['oi', -rateChg * 0.5 - usdChg * 1.5],
+    ['fx', rateChg * 1.5 + usdChg * 0.5],
+    ['em', -rateChg * 1.8 - usdChg * 1.2],
+  ];
+  const colors = { eq: '#3b82f6', bo: '#8b5cf6', go: '#f59e0b', oi: '#ef4444', fx: '#10b981', em: '#ec4899' };
+  assets.forEach(([id, score]) => {
+    const bar = document.getElementById('bar-' + id);
+    const eff = document.getElementById('eff-' + id);
+    const pct = Math.max(5, Math.min(95, 50 + score * 4));
+    bar.style.width = pct + '%';
+    if (score > 1) {
+      eff.textContent = '▲ Bullish'; eff.style.background = 'var(--green-dim)'; eff.style.color = 'var(--green)';
+      bar.style.background = '#10b981';
+    } else if (score < -1) {
+      eff.textContent = '▼ Bearish'; eff.style.background = 'var(--red-dim)'; eff.style.color = 'var(--red)';
+      bar.style.background = '#ef4444';
+    } else {
+      eff.textContent = '→ Neutral'; eff.style.background = 'var(--surface2)'; eff.style.color = 'var(--text2)';
+      bar.style.background = colors[id];
+    }
+  });
+}
+
+// ── PPP ──────────────────────────────────────────────────
+function updatePPP() {
+  const sliders = document.querySelectorAll('#s-ppp input[type=range]');
+  const nomGDP = parseFloat(sliders[0].value);
+  const pop = parseFloat(sliders[1].value);
+  const priceLevel = parseFloat(sliders[2].value) / 100;
+  document.getElementById('nom-gdp-val').textContent = '$' + nomGDP.toFixed(1) + 'T';
+  document.getElementById('pop-val').textContent = Math.round(pop) + 'M';
+  document.getElementById('price-val').textContent = Math.round(priceLevel * 100) + '%';
+  const nomCapita = Math.round((nomGDP * 1e12) / (pop * 1e6));
+  const pppCapita = Math.round(nomCapita / priceLevel);
+  const mult = ((pppCapita - nomCapita) / nomCapita * 100);
+  document.getElementById('nom-capita').textContent = '$' + nomCapita.toLocaleString();
+  document.getElementById('ppp-capita').textContent = '$' + pppCapita.toLocaleString();
+  const multEl = document.getElementById('ppp-mult');
+  multEl.textContent = (mult >= 0 ? '+' : '') + Math.round(mult) + '%';
+  multEl.className = 'stat-val ' + (mult > 0 ? 'green' : mult < 0 ? 'red' : '');
+}
+</script>
+</body>
+</html>
